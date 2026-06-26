@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Enrollment{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1>New Enrollment</h1>
+        <p>Enroll a student in a published course</p>
+    </div>
+    <a href="{{ path('enrollments_index') }}" class="btn btn-secondary">Back</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" class="form-grid">
+            <div class="form-group">
+                <label for="studentId">Student</label>
+                <select id="studentId" name="studentId" required>
+                    {% for student in students %}
+                    <option value="{{ student.id }}">{{ student.name }} ({{ student.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="courseId">Course</label>
+                <select id="courseId" name="courseId" required>
+                    {% for course in courses %}
+                    <option value="{{ course.id }}">{{ course.title }} — ${{ course.price }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Enroll</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1>{{ course.title }}</h1>
+        <p>{{ course.description|slice(0, 120) }}{% if course.description|length > 120 %}…{% endif %}</p>
+    </div>
+    <div class="inline-form">
+        {% if course.status.value == 'draft' and course.lessons|length > 0 %}
+        <form method="post" action="{{ path('courses_publish', {id: course.id}) }}">
+            <button type="submit" class="btn btn-primary">Publish</button>
+        </form>
+        {% endif %}
+        <a href="{{ path('courses_index') }}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+
+<div class="meta-grid">
+    <div class="meta-item"><label>Status</label><span class="badge badge-{{ course.status.value }}">{{ course.status.label }}</span></div>
+    <div class="meta-item"><label>Level</label><span class="badge badge-{{ course.level.value }}">{{ course.level.label }}</span></div>
+    <div class="meta-item"><label>Instructor</label>{{ course.instructor.name }}</div>
+    <div class="meta-item"><label>Category</label>{{ course.category.name }}</div>
+    <div class="meta-item"><label>Price</label>${{ course.price }}</div>
+    <div class="meta-item"><label>Duration</label>{{ course.durationMinutes }} min</div>
+    <div class="meta-item"><label>Lessons</label>{{ course.lessons|length }}</div>
+    <div class="meta-item"><label>Enrollments</label>{{ course.enrollments|length }}</div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">Description</div>
+        <div class="card-body">{{ course.description|nl2br }}</div>
+    </div>
+    <div class="card">
+        <div class="card-header">Lessons ({{ course.lessons|length }})</div>
+        <div class="card-body">
+            {% for lesson in course.lessons %}
+            <div class="lesson-item">
+                <h4>{{ lesson.sortOrder }}. {{ lesson.title }}</h4>
+                <div class="lesson-meta">{{ lesson.durationMinutes }} min{% if lesson.isFreePreview %} · Free preview{% endif %}</div>
+                {% if lesson.content %}<p class="mt-1 text-muted">{{ lesson.content|slice(0, 200) }}{% if lesson.content|length > 200 %}…{% endif %}</p>{% endif %}
+            </div>
+            {% else %}
+            <p class="text-muted">No lessons yet. Add one below.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">Add Lesson</div>
+    <div class="card-body">
+        <form method="post" action="{{ path('courses_add_lesson', {id: course.id}) }}" class="form-grid">
+            <div class="form-group">
+                <label for="title">Lesson Title</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="content">Content</label>
+                <textarea id="content" name="content" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="durationMinutes">Duration (minutes)</label>
+                <input type="number" id="durationMinutes" name="durationMinutes" min="1" value="10">
+            </div>
+            <div class="form-group">
+                <label><input type="checkbox" name="isFreePreview" value="1"> Free preview lesson</label>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Add Lesson</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

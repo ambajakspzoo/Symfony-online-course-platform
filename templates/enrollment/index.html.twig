@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Enrollments{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1>Enrollments</h1>
+        <p>Student course enrollments and progress</p>
+    </div>
+    <a href="{{ path('enrollments_new') }}" class="btn btn-primary">+ New Enrollment</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Enrolled</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in enrollments %}
+            <tr>
+                <td>{{ enrollment.student.name }}</td>
+                <td>{{ enrollment.course.title }}</td>
+                <td><span class="badge badge-{{ enrollment.status.value }}">{{ enrollment.status.label }}</span></td>
+                <td>
+                    {{ enrollment.progressPercent }}%
+                    <div class="progress-bar"><div class="progress-bar-fill" style="width: {{ enrollment.progressPercent }}%;"></div></div>
+                </td>
+                <td class="text-muted">{{ enrollment.enrolledAt|date('M j, Y') }}</td>
+                <td>
+                    {% if enrollment.status.value == 'active' %}
+                    <form method="post" action="{{ path('enrollments_update_progress', {id: enrollment.id}) }}" class="inline-form">
+                        <input type="number" name="progressPercent" min="0" max="100" value="{{ enrollment.progressPercent }}" style="width: 70px;">
+                        <button type="submit" class="btn btn-secondary btn-sm">Update</button>
+                    </form>
+                    {% else %}
+                    —
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-muted">No enrollments yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

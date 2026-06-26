@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Course Catalog{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1>Course Catalog</h1>
+        <p>Browse published courses available for enrollment</p>
+    </div>
+    <a href="{{ path('enrollments_new') }}" class="btn btn-primary">Enroll Student</a>
+</div>
+
+<div class="grid-stats">
+    {% for course in courses %}
+    <div class="stat-card">
+        <div class="label">{{ course.category.name }}</div>
+        <div class="value" style="font-size: 1.25rem;">{{ course.title }}</div>
+        <p class="text-muted mt-1">{{ course.instructor.name }} · {{ course.durationMinutes }} min</p>
+        <p class="mt-1"><span class="badge badge-{{ course.level.value }}">{{ course.level.label }}</span> · ${{ course.price }}</p>
+        <a href="{{ path('courses_show', {id: course.id}) }}" class="btn btn-secondary btn-sm mt-1">View Course</a>
+    </div>
+    {% else %}
+    <p class="text-muted">No published courses yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

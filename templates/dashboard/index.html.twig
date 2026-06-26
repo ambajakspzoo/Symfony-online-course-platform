@@ -1,0 +1,133 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1>Course Platform Dashboard</h1>
+        <p>Overview of courses, enrollments, and learning activity</p>
+    </div>
+    <a href="{{ path('courses_new') }}" class="btn btn-primary">+ New Course</a>
+</div>
+
+<div class="grid-stats">
+    <div class="stat-card">
+        <div class="label">Published Courses</div>
+        <div class="value">{{ publishedCourses }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Total Courses</div>
+        <div class="value">{{ totalCourses }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Students</div>
+        <div class="value">{{ totalStudents }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Instructors</div>
+        <div class="value">{{ totalInstructors }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Enrollments</div>
+        <div class="value">{{ totalEnrollments }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Categories</div>
+        <div class="value">{{ totalCategories }}</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">Courses by Status</div>
+        <table>
+            <thead><tr><th>Status</th><th class="text-right">Count</th></tr></thead>
+            <tbody>
+                {% for status in statuses %}
+                <tr>
+                    <td><span class="badge badge-{{ status.value }}">{{ status.label }}</span></td>
+                    <td class="text-right">{{ statusCounts[status.value]|default(0) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card">
+        <div class="card-header">Enrollments by Status</div>
+        <table>
+            <thead><tr><th>Status</th><th class="text-right">Count</th></tr></thead>
+            <tbody>
+                {% for key, count in enrollmentCounts %}
+                <tr>
+                    <td><span class="badge badge-{{ key }}">{{ key|capitalize }}</span></td>
+                    <td class="text-right">{{ count }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="2" class="text-muted">No enrollments yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">Recent Courses</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Instructor</th>
+                <th>Category</th>
+                <th>Level</th>
+                <th>Status</th>
+                <th>Price</th>
+                <th>Updated</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in recentCourses %}
+            <tr>
+                <td><a href="{{ path('courses_show', {id: course.id}) }}" style="color: var(--accent);">{{ course.title }}</a></td>
+                <td>{{ course.instructor.name }}</td>
+                <td>{{ course.category.name }}</td>
+                <td><span class="badge badge-{{ course.level.value }}">{{ course.level.label }}</span></td>
+                <td><span class="badge badge-{{ course.status.value }}">{{ course.status.label }}</span></td>
+                <td>${{ course.price }}</td>
+                <td class="text-muted">{{ course.updatedAt|date('M j, Y') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-muted">No courses yet. <a href="{{ path('courses_new') }}">Create one</a>.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <div class="card-header">Recent Enrollments</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Enrolled</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in recentEnrollments %}
+            <tr>
+                <td>{{ enrollment.student.name }}</td>
+                <td>{{ enrollment.course.title }}</td>
+                <td><span class="badge badge-{{ enrollment.status.value }}">{{ enrollment.status.label }}</span></td>
+                <td>{{ enrollment.progressPercent }}%</td>
+                <td class="text-muted">{{ enrollment.enrolledAt|date('M j, Y') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-muted">No enrollments yet. <a href="{{ path('enrollments_new') }}">Enroll a student</a>.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Students{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1>Students</h1>
+        <p>Learners enrolled in courses</p>
+    </div>
+    <a href="{{ path('students_new') }}" class="btn btn-primary">+ New Student</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Enrollments</th>
+                <th>Joined</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.enrollments|length }}</td>
+                <td class="text-muted">{{ student.createdAt|date('M j, Y') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-muted">No students yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

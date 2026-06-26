@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Courses{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1>Courses</h1>
+        <p>Manage all courses in the platform</p>
+    </div>
+    <a href="{{ path('courses_new') }}" class="btn btn-primary">+ New Course</a>
+</div>
+
+<div class="filter-bar">
+    <a href="{{ path('courses_index') }}" class="{{ not currentStatus ? 'active' : '' }}">All</a>
+    {% for status in statuses %}
+    <a href="{{ path('courses_index', {status: status.value}) }}" class="{{ currentStatus == status.value ? 'active' : '' }}">{{ status.label }}</a>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Instructor</th>
+                <th>Category</th>
+                <th>Level</th>
+                <th>Status</th>
+                <th>Lessons</th>
+                <th>Price</th>
+                <th>Updated</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td><a href="{{ path('courses_show', {id: course.id}) }}" style="color: var(--accent);">{{ course.title }}</a></td>
+                <td>{{ course.instructor.name }}</td>
+                <td>{{ course.category.name }}</td>
+                <td><span class="badge badge-{{ course.level.value }}">{{ course.level.label }}</span></td>
+                <td><span class="badge badge-{{ course.status.value }}">{{ course.status.label }}</span></td>
+                <td>{{ course.lessons|length }}</td>
+                <td>${{ course.price }}</td>
+                <td class="text-muted">{{ course.updatedAt|date('M j, Y') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="text-muted">No courses found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

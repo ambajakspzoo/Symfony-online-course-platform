@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Instructors{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1>Instructors</h1>
+        <p>Course creators and teachers</p>
+    </div>
+    <a href="{{ path('instructors_new') }}" class="btn btn-primary">+ New Instructor</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Title</th>
+                <th>Courses</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for instructor in instructors %}
+            <tr>
+                <td>{{ instructor.name }}</td>
+                <td>{{ instructor.email }}</td>
+                <td>{{ instructor.title|default('—') }}</td>
+                <td>{{ instructor.courses|length }}</td>
+                <td>{{ instructor.active ? 'Active' : 'Inactive' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-muted">No instructors yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
